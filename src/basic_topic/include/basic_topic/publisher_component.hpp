@@ -1,0 +1,28 @@
+#ifndef BASIC_TOPIC__PUBLISHER_COMPONENT_HPP_
+#define BASIC_TOPIC__PUBLISHER_COMPONENT_HPP_
+
+#include "rclcpp/rclcpp.hpp"
+#include "geometry_msgs/msg/quaternion.hpp"
+
+namespace basic_topic
+{
+    class PublisherComponent : public rclcpp::Node
+    {
+    public:
+        explicit PublisherComponent(const rclcpp::NodeOptions & options);
+
+    private:
+        double normalize_angle(double angle);
+        geometry_msgs::msg::Quaternion rpy_to_quaternion(double roll, double pitch, double yaw);
+        
+        // --- 核心修复：添加以下三行声明 ---
+        void timer_callback();
+        rclcpp::Publisher<geometry_msgs::msg::Quaternion>::SharedPtr publisher_;
+        rclcpp::TimerBase::SharedPtr timer_;
+        // ------------------------------
+
+        const double kPi = 3.14159265358979323846;
+    };
+}  // namespace basic_topic
+
+#endif  // BASIC_TOPIC__PUBLISHER_COMPONENT_HPP_
